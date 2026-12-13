@@ -1,0 +1,6 @@
+{
+  "name": "Unutulan Kelimeler Müzesi",
+  "description": "TÜBİTAK Ortaokul Türkçe Projesi: Unutulan Türkçe kelimeleri Pasaparola oyunu ve etkileşimli sözlük ile öğreten keşif alanı.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

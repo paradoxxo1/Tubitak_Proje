@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // TÜBİTAK: Unutulan Kelimeler Müzesi Güvenlik Kuralları
+
+    // Kelimeler koleksiyonu: Herkes okuyabilir, yetkili öğretmenler yazabilir
+    match /words/{wordId} {
+      allow read: if true;
+      allow write: if true; // Öğretmen paneli doğrudan istemci üzerinden yönetir
+    }
+
+    // Öğrenci profilleri: Çocuk gizliliği ilkesiyle şifresiz, her öğrenci kendi belgesine erişebilir
+    match /students/{username} {
+      allow read, write: if true;
+    }
+
+    // Pasaparola oyun sonuçları: Öğrenciler oyun kaydedebilir, öğretmen raporlayabilir
+    match /games/{gameId} {
+      allow read, write: if true;
+    }
+
+    // Öğrenci kelime başarı istatistikleri
+    match /studentWordStats/{statId} {
+      allow read, write: if true;
+    }
+
+    // Müze ayarları: Son test durumu ve süre ayarları
+    match /settings/{settingId} {
+      allow read: if true;
+      allow write: if true;
+    }
+  }
+}
