@@ -1,81 +1,129 @@
-# Unutulan Kelimeler Müzesi 🏛️
-**TÜBİTAK 2204-B Ortaokul Öğrencileri Araştırma Projeleri - Türkçe Alanı**
-
-Ortaokul öğrencilerinin (10–14 yaş / 5, 6, 7 ve 8. sınıf) unutulmaya yüz tutmuş, nadide Türkçe sözcükleri Pasaparola çember oyunu ve açık kitap formatındaki etkileşimli sözlük ile eğlenerek öğrenmelerini sağlayan, başarı artışını ön-test ve son-test ile bilimsel olarak ölçümleyen web uygulamasıdır.
-
----
-
-## 🚀 Temel Özellikler
-
-1. **Pasaparola Çark Oyunu:**
-   - 29 Türk alfabesi harfini kapsayan geometrik dairesel çark.
-   - Doğru (+10 puan / yeşil), Yanlış (kırmızı) ve Pas (sarı) durumları.
-   - Pas geçilen harfler tur sonunda sırayla tekrar sorulur.
-   - Ön Test (ilk oyun) ve Son Test (öğretmen tarafından başlatılan) modları.
-
-2. **Açık Kitap Formatında İnteraktif Sözlük:**
-   - Antik el yazması cilt görünümünde iki sayfalı açık kitap tasarımı.
-   - Sol sayfa: Kelime başlığı, sesli telaffuz düğmesi, TDK uyumlu tanım ve edebi alıntı.
-   - Sağ sayfa: Coğrafi bölge, yöresel kullanım geleneği, kültürel müze notu ve "Pasaparola'da Test Et" butonu.
-
-3. **Öğretmen Komuta Merkezi:**
-   - Sınıf başarı analizi ve en çok zorlanılan kritik kelimeler tablosu.
-   - Tek tuşla **"Sınıf İçin Son Testi Başlat / Durdur"** özelliği.
-   - **Örnek Verileri Yükle** butonu (29 harfin tamamı için zengin tohum veriler).
-   - Yeni kelime ekleme/düzenleme: Mikrofonla tarayıcıdan ses kaydı (MediaRecorder) veya ses dosyası yükleme.
-   - Toplu kelime içe aktarma (JSON ve CSV formatı).
-   - Excel / CSV olarak bilimsel araştırma raporunu tek tıkla indirme.
-
-4. **Çocuk Gizliliği & Kolay Giriş:**
-   - Öğrenciler için yalnızca kullanıcı adı (ör. "Ali 7A") yeterlidir; e-posta veya parola istenmez.
-   - Öğretmen girişi tek bir parola ile korunur (`VITE_TEACHER_PASSWORD`).
-
-5. **PWA (Progressive Web App):**
-   - Masaüstü, tablet ve telefonlarda tam uyumlu ve kurulabilir (Add to Home Screen).
+<div align="center">
+  <img src="public/museum-logo.jpg" alt="Unutulan Kelimeler Müzesi Logosu" width="120" style="border-radius: 50%;" />
+  <h1>Unutulan Kelimeler Müzesi</h1>
+  <p><strong>TÜBİTAK 2204-B Ortaokul Öğrencileri Araştırma Projeleri — Türkçe Alanı</strong></p>
+  <p>
+    6. ve 7. sınıf (ortaokul) öğrencilerinin unutulmaya yüz tutmuş kadim, edebi ve yöresel Türkçe sözcükleri
+    <strong>Pasaparola Çark Oyunu</strong> ve <strong>Antik Açık Kitap / Müze Vitrini</strong> aracılığıyla eğlenerek öğrenmelerini sağlayan,
+    öğrenme kazanımını <strong>Ön Test – Pratik Tekrar – Son Test</strong> modeliyle bilimsel olarak ölçümleyen eğitim platformu.
+  </p>
+</div>
 
 ---
 
-## 🛠️ Kurulum ve Ortam Değişkenleri (.env)
+## Tanıtım Videosu
 
-Proje hem çevrimdışı/yerel (LocalStorage) modunda hem de Firebase Firestore & Storage ile çalışacak şekilde hibrit tasarlanmıştır.
+Platformun giriş ekranından başlayarak Nadir Sözcükler Vitrini, Antik Kitap Görünümü, canlı Pasaparola oynanışı ve Eğitmen Komuta Merkezi'ni gezen tanıtım videosunu izleyebilirsiniz:
 
-`.env` dosyanıza aşağıdaki değişkenleri ekleyebilirsiniz:
+> **Video Dosyası:** [`assets/tanitim-videosu.mp4`](assets/tanitim-videosu.mp4) *(1280×720 HD, MP4)*
+
+---
+
+## Projenin Amacı ve Araştırma Yöntemi
+
+Günlük dil kullanımının daralmasıyla birlikte ortaokul öğrencilerinin kültürel ve edebi Türkçe sözcükleri tanıma, anlamlandırma ve bağlam içinde kullanma becerileri zayıflamaktadır. **Unutulan Kelimeler Müzesi**, 36 ortaokul öğrencisi (**6. ve 7. Sınıflar Türkçe**) üzerinde yürütülen **4 aşamalı deneysel araştırma akışıyla** bu soruna oyunlaştırılmış ve ölçülebilir bir çözüm sunar:
+
+1. **Aşama 1 — Ön Hazırbulunuşluk (Kahoot!):** Ana uygulamaya geçilmeden önce sınıf ortamında Kahoot! üzerinden öğrencilerin eski Türkçe kelimelere aşinalığı ve dijital yarışma motivasyonu ölçüldü.
+2. **Aşama 2 — Sistematik Ön Test (`pre`):** Öğrencilerin uygulamada oynadığı ilk Pasaparola oturumu sistem tarafından otomatik olarak **Ön Test** şeklinde kaydedilerek başlangıç bilgi düzeyi sabitlendi.
+3. **Aşama 3 — Etkileşimli Keşif ve Pekiştirme (`normal` + Vitrin & Kitap):** Öğrenciler **100 seçkin sözcükten** oluşan *Nadir Sözcükler Vitrini*, sesli telaffuzlu *Antik Kitap Görünümü* ve sınırsız pratik turlarıyla (`412 pratik oyunu`) zorlandıkları sözcükleri tekrar etti.
+4. **Aşama 4 — Öğretmen Kontrollü Son Test (`post`):** Eğitmen Komuta Merkezi'nden tek tuşla başlatılan **Son Test** oturumuyla öğrencilerin ön testten son teste ortalama başarı artışı (**%60 doğruluk oranı**, 484 toplam Pasaparola seansı) ve kelime bazlı gelişimleri ölçüldü.
+
+---
+
+## Ekran Görüntüleri
+
+### 1. Öğrenci ve Öğretmen Giriş Ekranı
+E-posta veya şifre gerektirmeyen çocuk gizliliği dostu öğrenci girişi (ad/rumuz + sınıf düzeyi seçimi) ve parola korumalı öğretmen girişi.
+
+![Giriş Ekranı](assets/screenshots/01-giris-ekrani.png)
+
+### 2. Öğrenci Ana Sayfası ve Keşif Panosu
+Öğrencinin günlük serisini, toplam müze puanını, öğrendiği kelime sayacını ve günün nadir kelimesini gösteren kişisel keşif alanı.
+
+![Öğrenci Ana Sayfa](assets/screenshots/02-ogrenci-ana-sayfa.png)
+
+### 3. Nadir Sözcükler Vitrini (100 Kelimelik Özel Seçki)
+Harf fihristi, kelime türü filtresi, anlık arama ve sesli okuma desteğiyle sunulan 100 kelimelik dijital sözlük müzesi.
+
+![Nadir Sözcükler Vitrini](assets/screenshots/03-nadir-sozcukler-vitrini.png)
+
+### 4. Antik Açık Kitap Görünümü
+Sayfa çevirme deneyimi sunan iki sayfalı el yazması cilt; TDK uyumlu tanım, *Edebî Hafıza* örnek cümlesi, yöresel kullanım bilgisi, sesli telaffuz ve kelime defteri yer imi içerir.
+
+![Antik Kitap Görünümü](assets/screenshots/04-antik-kitap-gorunumu.png)
+
+### 5. Pasaparola Çark Oyunu
+Geometrik harf çarkı üzerinde 150 saniyelik yarışma; doğru (`+10 puan`, yeşil), yanlış (kırmızı) ve pas geçilen soruların tur sonunda tekrar sorulması özelliğiyle aktif öğrenme.
+
+![Pasaparola Oyunu](assets/screenshots/05-pasaparola-oyunu.png)
+
+### 6. Oyun Sonu Özeti ve Tekrar Yönlendirmesi
+Oturum sonunda kazanılan puan, doğruluk oranı ve yanlış/pas geçilen kelimelerin kitap görünümünde pekiştirilmesini sağlayan öğrenme günlüğü.
+
+![Oyun Sonucu](assets/screenshots/06-oyun-sonucu.png)
+
+### 7. Öğrenci Skorları ve Ön Test / Son Test Gelişimi
+Zaman içinde puan grafiği, bireysel Ön Test vs. Son Test karşılaştırma çubukları ve en çok zorlanılan kelimeler listesi.
+
+![Skorlar ve Başarımlar](assets/screenshots/07-skorlar-ve-basarimlar.png)
+
+### 8. Eğitmen Komuta Merkezi (Öğretmen Paneli)
+36 aktif öğrenci ve 484 Pasaparola seansının (`36 ön test, 36 son test ve 412 pratik oyunu`) canlı takibi; tek tuşla Son Test başlatma, mikrofonla canlı ses kaydı, JSON/CSV toplu yükleme ve TÜBİTAK Excel/CSV raporu dışa aktarımı.
+
+![Öğretmen Paneli](assets/screenshots/08-ogretmen-paneli.png)
+
+### 9. Mobil Uyumlu (PWA) Tasarım
+Telefon ve tabletlerde kurulabilir (PWA) ve tam uyumlu arayüz.
+
+<p align="center">
+  <img src="assets/screenshots/09-mobil-ana-sayfa.png" alt="Mobil Ana Sayfa" width="320" />
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="assets/screenshots/10-mobil-kelime-vitrini.png" alt="Mobil Kelime Vitrini" width="320" />
+</p>
+
+---
+
+## Temel Özellikler ve Dokümantasyon
+
+- **Kürasyon Kelime Havuzu:** 100 nadir Türkçe sözcük (`src/services/seedData.ts`), `Ğ` harfi için "içerir" eşleşmeli soru desteği.
+- **20 Soruluk Standart Değerlendirme Seti:** Jüri sunumu ve sınıf içi basılı ölçme için cevap anahtarlı soru bankası ([`pasaparola_sorulari_20.md`](pasaparola_sorulari_20.md)).
+- **Proje PRD Dokümanı:** Araştırma metodolojisi, testler ve sistem mimarisi için detaylı doküman ([`TUBITAK_PRD.md`](TUBITAK_PRD.md)).
+- **Tarayıcıdan Canlı Ses Kaydı ve Telaffuz:** Öğretmen panelinden `MediaRecorder` ile sözcük telaffuzu kaydetme veya otomatik `tr-TR` sesli okuma desteği.
+- **Hibrit Depolama Mimarisi:** Firebase Firestore & Storage desteğiyle bulut senkronizasyonu; yapılandırılmadığında ise sıfır hatayla **LocalStorage** üzerinde tam çevrimdışı çalışma.
+- **Excel / CSV TÜBİTAK Raporu:** Kelime bazlı sorulma/doğruluk istatistikleri ile öğrenci bazlı Ön Test – Son Test başarı karşılaştırmalarını tek tıkla dışa aktarma.
+
+---
+
+## Kurulum ve Çalıştırma
+
+### Gereksinimler
+- Node.js 18+
+
+### Adımlar
+
+```bash
+# Bağımlılıkları yükleyin
+npm install
+
+# Geliştirme sunucusunu başlatın (http://localhost:3000)
+npm run dev
+
+# Üretim derlemesi alın
+npm run build
+```
+
+### Ortam Değişkenleri (`.env`)
+Varsayılan kurulumda uygulama ek ayar gerektirmeden tarayıcı hafızasıyla tam işlevsel çalışır. Özelleştirmek için `.env.example` dosyasını `.env` olarak kopyalayabilirsiniz:
 
 ```env
-# Öğretmen Paneli Şifresi
+# Öğretmen Paneli Giriş Şifresi (Varsayılan: ogretmen123)
 VITE_TEACHER_PASSWORD="ogretmen123"
 
-# Firebase Yapılandırması (İsteğe bağlı)
-VITE_FIREBASE_API_KEY="AIzaSy..."
-VITE_FIREBASE_AUTH_DOMAIN="proje-id.firebaseapp.com"
-VITE_FIREBASE_PROJECT_ID="proje-id"
-VITE_FIREBASE_STORAGE_BUCKET="proje-id.appspot.com"
-VITE_FIREBASE_MESSAGING_SENDER_ID="123456789"
-VITE_FIREBASE_APP_ID="1:123456789:web:abcdef"
+# İsteğe Bağlı Firebase Yapılandırması
+VITE_FIREBASE_API_KEY=""
+VITE_FIREBASE_AUTH_DOMAIN=""
+VITE_FIREBASE_PROJECT_ID=""
+VITE_FIREBASE_STORAGE_BUCKET=""
+VITE_FIREBASE_MESSAGING_SENDER_ID=""
+VITE_FIREBASE_APP_ID=""
 ```
-
-> **Not:** Firebase değişkenleri tanımlanmadığında uygulama hiçbir hata vermez; otomatik olarak tarayıcı yerel hafızasını (LocalStorage) kullanarak çalışmaya devam eder.
-
----
-
-## 📥 Kelime Ekleme ve Toplu İçe Aktarma
-
-### 1. Hazır Örnek Verileri Yükleme
-Öğretmen Paneli'nde yer alan **"Örnekleri Yükle"** butonuna basarak 29 harfin tamamı için hazırlanmış zengin etimolojik veriyi tek tıkla yükleyebilirsiniz.
-
-### 2. Toplu İçe Aktarma (CSV Formatı)
-Öğretmen Paneli'ndeki **"Toplu Yükle"** penceresine aşağıdaki gibi satırlar yapıştırabilirsiniz:
-
-```csv
-Peşkir, P, El ve yüz kurulamak için kullanılan dokuma örtü, Büyükannem bayram sabahı sandıktan çıkardı, Ege ve İç Anadolu, Pazen, Pirüpak, Poyraz
-Gümrah, G, Gür ve bol dalga dalga büyüyen, Saçları omuzlarına dökülüyordu, Doğu Karadeniz, Gülfam, Gülistan, Gerdanlık
-```
-
----
-
-## 📊 TÜBİTAK Proje Raporu Çıktısı
-
-Öğretmen Paneli'nde **"CSV İndir"** butonuna tıklandığında:
-1. Müzedeki her kelimenin kaç kez sorulduğu ve doğru bilinme oranı,
-2. Her öğrencinin Ön Test ve Son Test puanları ile başarı artış yüzdesi
-otomatik olarak Excel uyumlu CSV formatında indirilir.
